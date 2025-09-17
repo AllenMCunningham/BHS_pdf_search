@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Input Test</title>
+</head>
+<body>
+    <h1>File Input Test</h1>
+    <input type="file" id="fileInput" accept=".pdf">
+    <button onclick="testFile()">Test File</button>
+    <div id="result"></div>
+
+    <script>
+        async function testFile() {
+            const fileInput = document.getElementById('fileInput');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                document.getElementById('result').innerHTML = 'No file selected';
+                return;
+            }
+
+            console.log('File name:', file.name);
+            console.log('File size:', file.size);
+            console.log('File type:', file.type);
+
+            // Read the first few bytes
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const arrayBuffer = e.target.result;
+                const uint8Array = new Uint8Array(arrayBuffer);
+                const firstBytes = uint8Array.slice(0, 20);
+                const firstBytesText = new TextDecoder().decode(firstBytes);
+                
+                console.log('First 20 bytes (hex):', Array.from(firstBytes).map(b => b.toString(16).padStart(2, '0')).join(''));
+                console.log('First 20 bytes (text):', firstBytesText);
+                
+                document.getElementById('result').innerHTML = `
+                    <p>File: ${file.name}</p>
+                    <p>Size: ${file.size} bytes</p>
+                    <p>Type: ${file.type}</p>
+                    <p>First 20 bytes: ${firstBytesText}</p>
+                `;
+            };
+            reader.readAsArrayBuffer(file);
+        }
+    </script>
+</body>
+</html> 
