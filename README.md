@@ -1,17 +1,12 @@
 # BHS PDF Search
 
-A powerful desktop application for searching through image-based PDFs using OCR technology. Built with Electron and Tesseract.js for cross-platform compatibility.
+Brooks Historical Society has scanned pages of historic school year books, saved as pdf, and would like the ability to search for people within them. The computer that will server this in their museum will not be connected to the internet, The application and its content should be able to be run off of a flash drive. 
 
-## Features
+The projects idea is to be a portable electron app with the original pdf page images served up in app with the user able to search for names or phrases within.
+The PDF will be processed with OCR and a metadata file will be created for each pdf to power the application. This processing will happen off site, on a computer that does have internet access, and pdfs+metadata files will be added to the flashdrive that runs the application. 
 
-- **One-click executable** - No installation required
-- **OCR-powered search** - Handles image-based PDFs perfectly
-- **Modern interface** - Clean, responsive web-based UI
-- **Cross-platform** - Windows, macOS, and Linux
-- **Offline operation** - No internet connection required
-- **Pure JavaScript** - No native dependencies
-
-## Quick Start
+## Current Status
+- Electron app framework created
 
 ### For Users
 
