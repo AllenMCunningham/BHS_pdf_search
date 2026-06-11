@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 2,
+  "title": "Willoria 1949-50",
+  "pageCount": 37,
+  "ocrEngine": "none (text not yet OCR’d)",
+  "processedAt": "2026-06-11T00:21:06.521Z",
+  "pages": [
+    {
+      "page": 1,
+      "image": "1949-50 000.jpg",
+      "label": "000",
+      "text": "Title Page: Willoria High School 1949-50",
+      "avgConfidence": 0
+    },
+    {
+      "page": 2,
+      "image": "1949-50 001.jpg",
+      "label": "001",
+      "text": "Class of 1949, second page, filler text",
+      "avgConfidence": 0
+    } 
+  ]
+}
