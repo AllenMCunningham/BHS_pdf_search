@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self' file:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' file: data:; frame-src file:;" />
+  <title>Brooks Historical Society - Willoria Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ===================== SEARCH VIEW ===================== -->
+    <div id="search-view">
+      <!-- Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <h1 class="app-title">Brooks Historical Society - Willoria Explorer</h1>
+          <span class="subtitle">Offline Reader</span>
+        </div>
+        <div class="header-right">
+          <button id="btn-rescan" class="btn btn-secondary" title="Resync library folder">
+            &#x21bb; Resync Library
+          </button>
+          <button id="btn-open-folder" class="btn btn-ghost" title="Open library folder in file manager">
+            &#x1F4C2; Open Folder
+          </button>
+        </div>
+      </header>
+      <div class="wave-accent" aria-hidden="true"></div>
+
+      <!-- Library status bar -->
+      <div id="status-bar" class="status-bar">
+        <span id="library-path" class="library-path">Resolving library…</span>
+        <span id="index-stats" class="index-stats"></span>
+      </div>
+
+      <!-- Warnings panel (hidden when empty) -->
+      <div id="warnings-panel" class="warnings-panel hidden">
+        <details>
+          <summary id="warnings-summary">Warnings</summary>
+          <ul id="warnings-list"></ul>
+        </details>
+      </div>
+
+      <!-- Search area -->
+      <div class="search-area">
+        <div class="search-box-wrapper">
+          <span class="search-icon">&#x1F50D;</span>
+          <input
+            id="search-input"
+            type="search"
+            class="search-input"
+            placeholder="Search names, keywords…"
+            autocomplete="off"
+            spellcheck="false"
+            disabled
+          />
+          <button id="btn-clear" class="btn-clear hidden" title="Clear search">&#x2715;</button>
+          <button id="btn-search" class="btn-search" title="Search (Enter)" disabled>Search</button>
+        </div>
+        <span id="result-count" class="result-count"></span>
+      </div>
+
+      <!-- Main content: results / all documents -->
+      <main class="main-content">
+        <div id="state-loading" class="state-message hidden">
+          <div class="spinner"></div>
+          <p>Scanning library…</p>
+        </div>
+        <div id="state-no-library" class="state-message hidden">
+          <div class="state-icon">&#x1F4DA;</div>
+          <h2>Library folder not found</h2>
+          <p id="state-no-library-path" class="muted"></p>
+          <p>
+            Create a <code>library/</code> folder next to the app and drop
+            <code>*.pdf</code> + <code>*.json</code> pairs into it, then click
+            <strong>Resync Library</strong>.
+          </p>
+        </div>
+        <div id="state-empty-library" class="state-message hidden">
+          <div class="state-icon">&#x1F4C2;</div>
+          <h2>Library is empty</h2>
+          <p>
+            Drop <code>*.pdf</code> + <code>*.json</code> sidecar pairs into your
+            <code>library/</code> folder, then click <strong>Resync Library</strong>.
+          </p>
+        </div>
+        <div id="state-no-results" class="state-message hidden">
+          <div class="state-icon">&#x1F50E;</div>
+          <h2>No results</h2>
+          <p>Try a different spelling or shorter keyword.</p>
+        </div>
+
+        <!-- Heading shown above the all-documents browse list -->
+        <div id="list-heading" class="list-heading hidden"></div>
+
+        <!-- Results / documents list -->
+        <ul id="results-list" class="results-list" aria-label="Search results"></ul>
+      </main>
+    </div>
+
+    <!-- ===================== VIEWER VIEW ===================== -->
+    <div id="viewer-view" class="hidden">
+      <div class="viewer-toolbar">
+        <button id="btn-back" class="btn-back" title="Back to search">&#x2190; Back</button>
+        <span id="viewer-title" class="viewer-title">Document</span>
+        <div class="toolbar-group">
+          <span class="toolbar-label">Page</span>
+          <input type="number" id="viewer-page-input" min="1" value="1" title="Current page" />
+          <span id="viewer-page-of">/ —</span>
+        </div>
+        <div class="toolbar-group zoom-group">
+          <span class="toolbar-label">Zoom</span>
+          <button class="tbtn zoom-btn" id="viewer-zoom-out" title="Zoom out">&#x2212;</button>
+          <span id="viewer-zoom-label">100%</span>
+          <button class="tbtn zoom-btn" id="viewer-zoom-in" title="Zoom in">&#x002B;</button>
+        </div>
+      </div>
+      <div class="wave-accent" aria-hidden="true"></div>
+      <div id="viewer-container">
+        <div id="viewer-scroll">
+          <div id="viewer-loading" class="viewer-loading hidden">Loading page…</div>
+          <img id="viewer-image" class="viewer-image" alt="Yearbook page" />
+        </div>
+        <button id="viewer-prev" class="nav-arrow nav-prev" title="Previous page (←)" disabled>&#x2039;</button>
+        <button id="viewer-next" class="nav-arrow nav-next" title="Next page (→)" disabled>&#x203A;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

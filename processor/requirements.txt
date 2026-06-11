@@ -1,0 +1,24 @@
+# Core dependencies
+boto3==1.43.27
+botocore==1.43.27
+jsonschema==4.26.0
+
+# jsonschema transitive deps
+attrs==26.1.0
+jsonschema-specifications==2025.9.1
+referencing==0.37.0
+rpds-py==2026.5.1
+
+# boto3 transitive deps
+jmespath==1.1.0
+python-dateutil==2.9.0.post0
+s3transfer==0.18.0
+six==1.17.0
+urllib3==2.7.0
+typing_extensions==4.15.0
+
+# Test runner
+pytest==9.0.3
+iniconfig==2.3.0
+packaging==26.2
+pluggy==1.6.0

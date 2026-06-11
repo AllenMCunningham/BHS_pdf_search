@@ -1,0 +1,66 @@
+{
+  "name": "bhs-pdf-search",
+  "version": "1.0.0",
+  "description": "BHS PDF Search — portable offline reader for scanned yearbooks",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win portable",
+    "build:mac": "electron-builder --mac dmg zip",
+    "build": "electron-builder --win portable --mac dmg zip"
+  },
+  "keywords": ["electron", "pdf", "search", "offline"],
+  "author": "Brooks Historical Society",
+  "license": "MIT",
+  "dependencies": {
+    "minisearch": "^7.1.0"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "org.brookshistoricalsociety.willoriaexplorer",
+    "productName": "Willoria Explorer",
+    "copyright": "Copyright © 2026 Brooks Historical Society",
+    "directories": {
+      "output": "dist"
+    },
+    "extraResources": [
+      {
+        "from": "library",
+        "to": "library",
+        "filter": ["**/*"]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "BHS PDF Search.exe"
+    },
+    "mac": {
+      "target": [
+        { "target": "dmg", "arch": ["x64", "arm64"] },
+        { "target": "zip", "arch": ["x64", "arm64"] }
+      ],
+      "category": "public.app-category.reference",
+      "icon": "assets/icon.icns"
+    },
+    "dmg": {
+      "artifactName": "BHS PDF Search-${version}.dmg"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ]
+  }
+}
